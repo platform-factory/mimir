@@ -4,7 +4,7 @@ workload:
   type: http
   image:
     repository: us-central1-docker.pkg.dev/pf-b62b8328-mgmt/workloads/mimir
-    tag: unpublished
+    tag: 6798508f5cf8-20261231T074529Z
   replicas: 1
   healthPath: /ready
   disk: true
