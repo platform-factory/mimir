@@ -1,0 +1,6 @@
+# What Mimir stores in shared-prod. The platform makes it, if its allowances permit it.
+disks:
+  mimir: 10Gi
+# Mimir deletes old data, and files it has merged into larger ones.
+bucket:
+  mimir: read-write-delete

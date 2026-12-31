@@ -1,0 +1,10 @@
+Platform Factory Mimir settings
+Copyright 2026 thecloudgeek LLC
+
+Ronak Patel (thecloudgeek LLC) designed Platform Factory.
+The pattern, its architecture decision records, and its claims register
+originate at https://github.com/platform-factory/platform-factory.
+
+This repository holds settings only. Its Dockerfile starts from the official
+Mimir image by Grafana Labs, which has its own licence (AGPL-3.0):
+https://github.com/grafana/mimir

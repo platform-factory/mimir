@@ -1,0 +1,16 @@
+# Everything Mimir runs with in shared-nonprod.
+workload:
+  name: mimir
+  type: http
+  image:
+    repository: us-central1-docker.pkg.dev/pf-b62b8328-mgmt/workloads/mimir
+    tag: unpublished
+  replicas: 1
+  healthPath: /ready
+  disk: true
+  resources:
+    requests: {cpu: 200m, memory: 512Mi}
+    limits: {cpu: 750m, memory: 1536Mi}
+  env:
+    # The bucket that resources/sharednp/storage.yaml asks for.
+    BUCKET: pf-b62b8328-sharednp-observe-mimir

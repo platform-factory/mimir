@@ -1,0 +1,8 @@
+# Which chart version this environment uses. To upgrade, change both version numbers, sharednp first.
+apiVersion: v2
+name: mimir
+version: 0.0.0 # Helm requires this line. Nothing reads it.
+dependencies:
+  - name: workload
+    version: 1.2.0
+    repository: https://github.com/platform-factory/platform-blueprints/releases/download/workload-1.2.0
