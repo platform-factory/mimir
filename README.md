@@ -32,14 +32,16 @@ Mimir's file in [`platform-apps`](https://github.com/platform-factory/platform-a
 
 ## Release an image
 
-A merge to `main` builds the image, scans it, tests it, and uploads it. The run's summary shows the image's tag, such as `a1b2c3d4e5f6-20260101T090000Z`. No environment runs the image until you release it.
+A merge to `main` builds the image, scans it, tests it, and uploads it. The run's summary shows the image's tag, such as `a1b2c3d4e5f6-20260101T090000Z`, and its digest, which is `sha256:` and 64 characters. No environment runs the image until you release it.
 
 To release an image, do the following:
 
-1. To release to [shared-nonprod](k8s/sharednp/mimir/), open a pull request that puts the tag in `k8s/sharednp/mimir/values.yaml`.
-2. After shared-nonprod runs well, release to [shared-prod](k8s/sharedprd/mimir/): open a pull request that copies the `tag:` line from the shared-nonprod file to `k8s/sharedprd/mimir/values.yaml`.
+1. To release to [shared-nonprod](k8s/sharednp/mimir/), open a pull request that puts the tag and the digest in the `tag:` and `digest:` lines of `k8s/sharednp/mimir/values.yaml`.
+2. After shared-nonprod runs well, release to [shared-prod](k8s/sharedprd/mimir/): open a pull request that copies the `tag:` and `digest:` lines from the shared-nonprod file to `k8s/sharedprd/mimir/values.yaml`.
 
-To roll back, open a pull request that puts the earlier tag back.
+The cluster pulls the image by its digest, so a different image behind the same tag can't start. The tag tells people which release is running. Nothing checks that the two lines name the same image, so always change them together.
+
+To roll back, open a pull request that puts the earlier tag and digest back.
 
 Only one copy of Mimir can use its disk, so Mimir runs as one copy. It's unavailable for a short time during each release. The collector keeps trying for about five minutes, so nothing is lost if the new copy is ready by then.
 
